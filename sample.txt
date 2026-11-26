@@ -240,3 +240,432 @@ docker run -d --name nagios -p 8081:80 manios/nagios:latest
 http://localhost:8081
 Username: nagiosadmin
 Password: nagios
+
+
+-----------------------------------------------------------------------------------
+# **Maven Web Project using Eclipse + Tomcat + GitHub**
+
+Follow these steps in the same order as the video.
+
+## **1. Create Maven Web Project (Eclipse)**
+
+1. Open Eclipse.
+2. Go to **File → New → Other → Maven → Maven Project**.
+3. Click Next → Next.
+4. Search for:
+
+```
+org.apache.maven
+```
+
+5. Uncheck **Include snapshot archetypes** (if shown).
+6. Select:
+
+```
+maven-archetype-webapp
+Version: 1.4
+```
+
+7. Click Next.
+8. Enter:
+
+```
+Group Id: com.example
+Artifact Id: SampleMavenWebProject
+```
+
+9\. Click Finish.
+
+## **2. Edit index.jsp**
+
+Open:
+
+```
+src/main/webapp/index.jsp
+```
+
+Replace its content with:
+
+```
+<html>
+<body>
+    <h2>Hello Welcome to Maven Web Project!</h2>
+</body>
+</html>
+```
+
+Save using `Ctrl + S`.
+
+## **3. Add Servlet API dependency**
+
+Open `pom.xml`.
+
+Inside the `<dependencies>` tag, add:
+
+```
+<dependency>
+    <groupId>javax.servlet</groupId>
+    <artifactId>javax.servlet-api</artifactId>
+    <version>2.5</version>
+</dependency>
+```
+
+Save the file.
+
+## **4. Build Maven project**
+
+Right-click project → Run As → Maven clean.
+
+Wait for **BUILD SUCCESS**.
+
+Again:
+
+Right-click project → Run As → Maven install.
+
+Wait for **BUILD SUCCESS**.
+
+## **5. Configure Maven Build**
+
+Right-click project → Run As → Maven build.
+
+Under Goals, enter:
+
+```
+clean install test
+```
+
+Click Apply → Run.
+
+Wait for **BUILD SUCCESS**.
+
+Expected output
+
+```
+target/
+    SampleMavenWebProject.war
+```
+
+## **6. Deploy on Tomcat 9**
+
+1. Right-click project.
+2. Run As → Run on Server.
+3. Select **Tomcat v9.0 Server**.
+4. Click Next → Finish.
+5. Restart server if asked.
+
+Open browser:
+
+```
+http://localhost:8080/SampleMavenWebProject/
+```
+
+Expected output:
+
+```
+Hello Welcome to Maven Web Project!
+```
+
+## **7. Create GitHub Repository**
+
+1. Open GitHub.
+2. Click New Repository.
+3. Repository name:
+
+```
+SampleMavenWebProject
+```
+
+4\. Under `.gitignore`, select:
+
+```
+Maven
+```
+
+5. Click Create Repository.
+6. Copy the repository HTTPS URL.
+
+## **8. Push project to GitHub**
+
+In Eclipse:
+
+Right-click project → Show in Terminal → Git Bash.
+
+Run these commands one by one:
+
+**Command 1: Initialize Git**
+
+```
+git init
+```
+
+**Command 2: Check files**
+
+```
+ls
+```
+
+**Command 3: Add all files**
+
+```
+git add .
+```
+
+**Command 4: Commit files**
+
+```
+git commit -m "Sample Maven Web Project"
+```
+
+**Command 5: Connect GitHub repository**
+
+Replace the URL with your copied repository URL.
+
+```
+git remote add origin https://github.com/USERNAME/SampleMavenWebProject.git
+```
+
+**Command 6: Push to GitHub**
+
+```
+git push -u origin master
+```
+
+Completed
+
+Refresh your GitHub repository and select the `master` branch to see your project files.
+
+## **All commands at one place**
+
+```
+git init
+git add .
+git commit -m "Sample Maven Web Project"
+git remote add origin YOUR_GITHUB_REPOSITORY_URL
+git push -u origin master
+```
+
+**Important:** The video uses Tomcat 9 and `javax.servlet-api`. If you're using Tomcat 10, the servlet dependency needs to be changed to the Jakarta version.
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+# **Maven Java Project using Eclipse + GitHub**
+
+Follow these steps in the exact order shown in the video.
+
+## **1. Create Maven Java Project (Eclipse)**
+
+1. Open Eclipse.
+2. Go to **File → New → Other → Maven → Maven Project**.
+3. Click Next → Next.
+4. Enter in Archetype search:
+
+```
+org.apache.maven
+```
+
+5. Uncheck **Show the latest version of the archetype**.
+6. Select:
+
+```
+maven-archetype-quickstart
+Version: 1.4
+```
+
+7. Click Next.
+8. Enter:
+
+```
+Group Id: com.app.demo
+Artifact Id: SampleMavenJavaProject
+```
+
+9\. Click Finish.
+
+## **2. Write Java Program**
+
+Open:
+
+```
+src/main/java/com/app/demo/App.java
+```
+
+Replace the code with:
+
+```
+package com.app.demo;
+
+public class App {
+    public static void main(String[] args) {
+        System.out.println("Hello World!");
+    }
+}
+```
+
+Save using `Ctrl + S`.
+
+## **3. Build Maven Project**
+
+Right-click project → Run As → Maven clean.
+
+Wait for **BUILD SUCCESS**.
+
+Again:
+
+Right-click project → Run As → Maven install.
+
+Wait for **BUILD SUCCESS**.
+
+Again:
+
+Right-click project → Run As → Maven test.
+
+Wait for **BUILD SUCCESS**.
+
+## **4. Configure Maven Build**
+
+Right-click project → Run As → Maven build.
+
+Under Goals, enter:
+
+```
+clean install test
+```
+
+Click Apply → Run.
+
+Wait for **BUILD SUCCESS**.
+
+Alternatively, you can enter:
+
+```
+package
+```
+
+Click Apply → Run.
+
+## **5. Check JAR File**
+
+Expand the project → Open `target` folder.
+
+You should find:
+
+```
+SampleMavenJavaProject-1.0-SNAPSHOT.jar
+```
+
+## **6. Run Java Application**
+
+Right-click `App.java` → Run As → Java Application.
+
+Expected output in Console:
+
+```
+Hello World!
+```
+
+## **7. Create GitHub Repository**
+
+1. Open GitHub.
+2. Click New Repository.
+3. Repository name:
+
+```
+SampleMavenJavaProject
+```
+
+4\. Under `.gitignore`, select:
+
+```
+Maven
+```
+
+5. Click Create Repository.
+6. Copy the HTTPS repository URL.
+
+## **8. Clone GitHub Repository**
+
+Open Git Bash.
+
+Run:
+
+```
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+Example:
+
+```
+git clone https://github.com/USERNAME/SampleMavenJavaProject.git
+```
+
+Go inside the cloned folder:
+
+```
+cd SampleMavenJavaProject
+```
+
+## **9. Copy Eclipse Project Files**
+
+1. Open your Eclipse workspace folder.
+2. Find `SampleMavenJavaProject`.
+3. Copy all its contents.
+4. Open the cloned `SampleMavenJavaProject` folder.
+5. Paste all copied files there.
+
+## **10. Push Project to GitHub**
+
+Open Git Bash inside the cloned repository.
+
+Run these commands one by one:
+
+**Command 1:**
+
+```
+git add .
+```
+
+**Command 2:**
+
+```
+git commit -m "Sample Maven Java Project"
+```
+
+**Command 3:**
+
+```
+git push
+```
+
+Completed
+
+Refresh your GitHub repository. Your project files should be visible.
+
+## **All Git commands at one place**
+
+```
+git clone YOUR_GITHUB_REPOSITORY_URL
+
+cd SampleMavenJavaProject
+
+git add .
+
+git commit -m "Sample Maven Java Project"
+
+git push
+```
+
+## **Important: Maven commands for practical exam**
+
+| Command       | Purpose                                |
+| ------------- | -------------------------------------- |
+| `mvn clean`   | Deletes previous build                 |
+| `mvn compile` | Compiles Java code                     |
+| `mvn test`    | Runs test cases                        |
+| `mvn package` | Creates JAR file                       |
+| `mvn install` | Installs package into local repository |
+
+**Remember the difference:**
+
+- Maven Java Project → Generates `.jar` file.
+- Maven Web Project → Generates `.war` file.
+- Java project runs using **Java Application**.
+- Web project runs using **Tomcat Server**.
