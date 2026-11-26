@@ -114,8 +114,65 @@ services:
     ports:
       - "3001:8080"
 --------------------------------------------------------------------
+Dockerfile
+FROM maven:3.9.9-eclipse-temurin-17 AS build
 
+WORKDIR /app
+
+COPY pom.xml .
+COPY src ./src
+
+RUN mvn clean package -DskipTests
+
+FROM tomcat:9.0-jdk17-temurin
+
+COPY --from=build /app/target/maven_web_java.war /usr/local/tomcat/webapps/ROOT.war
+
+EXPOSE 8080
+
+CMD ["catalina.sh", "run"]
+
+
+cd proj folder
+git clone <url>
+ls
+pom.xml dantlo 
+docker-compose.yml
+Dockerfile rayali
+docker compose up -d --build
+docker compose ps
+-------------------------------------------------------------------------------------
 3.docker-cli
+# 1. Check Docker
+docker --version
+
+# 2. Go to project folder
+cd MyApplication
+dockerfile
+
+# 3. Build image
+docker build -t myapp:v1 .
+
+# 4. Check images
+docker images
+
+# 5. Run container
+docker run -d -p 3000:3000 --name mycontainer myapp:v1
+
+# 6. Check running containers
+docker ps
+
+# 7. Login to Docker Hub
+docker login
+
+# 8. Tag image
+docker tag myapp:v1 minnu123/myapp:v1
+
+# 9. Push image
+docker push minnu123/myapp:v1
+
+# 10. Pull image
+docker pull minnu123/myapp:v1
 
 
 FROM maven:3.9.9-eclipse-temurin-8 AS build
@@ -162,3 +219,24 @@ node {
 
     echo 'BUILD SUCCESSFUL!'
 }
+
+
+------------------------------------------------------------------------------------------
+minikube nginx,nagios
+
+minikube start --driver=docker
+kubectl create deployment nginx --image=nginx
+kubectl get pods
+kubectl expose deployment nginx --type=NodePort --port=80
+kubectl get services
+minikube dashboard
+Open a second PowerShell window:
+minikube service nginx
+
+
+nagios
+docker pull manios/nagios:latest
+docker run -d --name nagios -p 8081:80 manios/nagios:latest
+http://localhost:8081
+Username: nagiosadmin
+Password: nagios
