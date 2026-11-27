@@ -669,3 +669,57 @@ git push
 - Maven Web Project → Generates `.war` file.
 - Java project runs using **Java Application**.
 - Web project runs using **Tomcat Server**.
+
+
+---------------------------------------------------------------------------
+kubectl replicas scaling
+minikube start --driver=docker
+
+kubectl get nodes
+
+kubectl create deployment ecommerce --image=nginx --replicas=2
+
+kubectl get deployments
+
+kubectl get pods
+
+kubectl expose deployment ecommerce --type=NodePort --port=80 --target-port=80
+
+kubectl get services
+
+minikube service ecommerce
+
+kubectl scale deployment ecommerce --replicas=5
+
+kubectl get pods
+
+kubectl delete pod <pod-name>
+
+kubectl get pods
+
+kubectl set image deployment/ecommerce nginx=nginx:1.27
+
+kubectl rollout status deployment/ecommerce
+
+kubectl rollout history deployment/ecommerce
+
+kubectl rollout undo deployment/ecommerce
+
+kubectl rollout status deployment/ecommerce
+
+kubectl rollout history deployment/ecommerce
+
+kubectl get pods
+
+kubectl get services
+
+kubectl get deployments
+
+minikube dashboard
+----------------------------------------------------------------
+docker cmds
+docker pull ubuntu
+docker run -d --name sai -p 80 ubuntu
+---------------------------------------------------------------------
+poll scm * * * * *
+artifacts **/*
